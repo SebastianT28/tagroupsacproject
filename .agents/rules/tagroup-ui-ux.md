@@ -40,8 +40,9 @@ Usar exclusivamente los tokens semánticos OKLCH definidos en `src/app/globals.c
   - Cuerpo y controles: `Plus Jakarta Sans` (`--font-jakarta`).
   - Cifras, RUC (`20610894331`), puntajes (`91.00 / 100`), metraje (`2,700 m²`, `1,500 m²`, `1,200 m²`), teléfonos y contadores (`01 / 03`): aplicar siempre `tabular-nums`.
   - Mantener tamaños legibles en `SiteHeader` (`text-base xl:text-lg`) y `SiteFooter` (`text-base xl:text-lg`) para lectura sin esfuerzo.
-- **Contenedor maestro amplio (`.tg-container`):**
-  - Ancho máximo `100rem` (`1600 px`) con márgenes laterales responsivos (`1rem` móvil, `1.5rem` tablet, `2.5rem` laptop, `3rem` `2xl`). Evitar contenedores estrechos (`max-w-5xl` / `max-w-6xl`) que dejen secciones corporativas comprimidas al centro; los apartados full-bleed (*Portada*, *Nuestros servicios* en desktop, *Excelencia Operacional*, *Talento*) ocupan el `100 %` del ancho de pantalla.
+- **Contenedor maestro amplio (`.tg-container`) y escala raíz de escritorio (`80 %`):**
+  - En escritorio y laptops (`@media (min-width: 1024px)`), `html` aplica **`font-size: 80%` (`1rem = 12.8px`)** para que al `100 %` de zoom del navegador (especialmente en laptops Windows `1080p` con escala del sistema al `125 %`) toda la interfaz conserve la proporción ejecutiva estilizada aprobada, manteniendo `100 %` (`16px`) en celulares y tablets verticales (`< 1024px`) para respetar áreas táctiles `>= 44 px` e inputs sin zoom forzado en iOS.
+  - `.tg-container` usa ancho máximo `100rem` con márgenes laterales responsivos (`1rem` móvil, `1.5rem` tablet, `2.5rem` `lg`, `3rem` `xl`). Los apartados full-bleed (*Portada*, *Nuestros servicios* en desktop, *Excelencia Operacional*, *Talento*) ocupan el `100 %` del ancho de pantalla.
 - **Escala geométrica estricta:**
   - Usar valores de la escala del sistema (`4, 8, 12, 16, 24, 32, 40, 48, 64, 96, 128 px` mediante utilidades Tailwind / `rem` en hojas CSS; nunca longitudes arbitrarias en `px`).
   - En tarjetas con bordes muy redondeados (`rounded-2xl` / `rounded-3xl`), mantener padding interior proporcional (`p-6` a `p-16`, al menos `0.6 × radio`).

@@ -108,6 +108,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-PE"
+      data-scroll-behavior="smooth"
       className={`${plusJakarta.variable} ${titilliumWeb.variable} h-full`}
     >
       <body className="min-h-dvh flex flex-col bg-background text-foreground overflow-x-clip">

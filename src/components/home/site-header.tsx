@@ -260,10 +260,10 @@ export function SiteHeader({
             priority
             className="h-12 sm:h-14 xl:h-15 w-auto object-contain"
           />
-          <div className="hidden sm:flex xl:hidden 2xl:flex flex-col leading-tight">
+          <div className="hidden sm:flex flex-col leading-tight">
             <span
               className={cn(
-                "text-lg 2xl:text-xl font-bold tracking-tight transition-colors duration-base",
+                "text-lg xl:text-xl font-bold tracking-tight transition-colors duration-base",
                 isOverlay ? "text-surface-dark-foreground" : "text-foreground"
               )}
             >
@@ -271,7 +271,7 @@ export function SiteHeader({
             </span>
             <span
               className={cn(
-                "text-xs 2xl:text-sm transition-colors duration-base",
+                "text-xs xl:text-sm transition-colors duration-base",
                 isOverlay ? "text-surface-dark-muted" : "text-muted-foreground"
               )}
             >

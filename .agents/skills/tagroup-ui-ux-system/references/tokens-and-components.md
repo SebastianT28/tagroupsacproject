@@ -29,7 +29,8 @@ Nunca escribir valores hexadecimales ni clases de color primitivas (`bg-amber-50
 
 ## 2. Clases Utilitarias Propias (`src/app/globals.css`)
 
-- **`.tg-container`**: Contenedor maestro centrado `max-width: 100rem` (`1600 px`) con padding horizontal responsivo en escala (`1rem` → `1.5rem` en `640 px` → `2.5rem` en `1024 px` → `3rem` en `1536 px`).
+- **Escala raíz de escritorio (`html { font-size: 80%; }` desde `1024 px`)**: Calibra `1rem = 12.8px` en laptops y monitores (`>= 1024 px`) para reproducir al `100 %` de zoom en Vercel la proporción ejecutiva aprobada al `80 %`, conservando `1rem = 16px` en `< 1024 px` para ergonomía táctil móvil.
+- **`.tg-container`**: Contenedor maestro centrado `max-width: 100rem` con padding horizontal responsivo en escala (`1rem` → `1.5rem` en `640 px` → `2.5rem` en `1024 px` → `3rem` en `1280 px`).
 - **`.tg-vertical-label`**: Texto vertical rotado `180deg` (`writing-mode: vertical-rl`) para las columnas colapsadas de `ServicesVerticalPanels`.
 - **`.tg-pressable`**: Micro-interacción táctil (`active: scale(0.97)` en `150 ms`), desactivada automáticamente en `prefers-reduced-motion: reduce`.
 - **`.tg-hover-lift`**: Elevación sutil (`-0.1875rem`) restringida estrictamente a `@media (hover: hover) and (pointer: fine)` para evitar estados hover pegados en pantallas táctiles.

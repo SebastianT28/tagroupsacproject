@@ -192,6 +192,15 @@
     overflow-x: clip;
   }
 
+  /* Calibrate desktop/laptop root rem scale to 80% (12.8px) so 100% browser zoom
+     on Windows 125% / 1080p & standard monitors renders with sleek executive proportions,
+     while keeping 100% (16px) on mobile and portrait tablets (< 1024px) for >=44px touch targets and iOS inputs. */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 80%;
+    }
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
@@ -256,7 +265,7 @@
   }
 }
 
-@media (min-width: 1536px) {
+@media (min-width: 1280px) {
   .tg-container {
     padding-inline: 3rem;
   }
