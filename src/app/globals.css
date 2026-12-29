@@ -1,26 +1,404 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-titillium), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* TAGROUP S.A.C. Option 1 Semantic Brand Surfaces & Status */
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+  --color-surface-dark-foreground: var(--surface-dark-foreground);
+  --color-surface-dark-muted: var(--surface-dark-muted);
+  --color-surface-dark-border: var(--surface-dark-border);
+  --color-surface-footer: var(--surface-footer);
+  --color-accent-energy: var(--accent-energy);
+  --color-status-verified: var(--status-verified);
+  --color-status-verified-bg: var(--status-verified-bg);
+  --color-status-verified-border: var(--status-verified-border);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --layout-card-padding: var(--layout-card-padding);
+  --layout-column-gap: var(--layout-column-gap);
+  --layout-section-gap: var(--layout-section-gap);
+  --layout-inset: var(--layout-inset);
+  --layout-sidebar: var(--layout-sidebar);
+
+  --default-transition-timing-function: var(--default-transition-timing-function);
+  --default-transition-duration: var(--default-transition-duration);
+  --ease-in: var(--ease-in);
+  --ease-in-out: var(--ease-in-out);
+  --ease-out: var(--ease-out);
+  --transition-duration-slow: var(--transition-duration-slow);
+  --transition-duration-base: var(--transition-duration-base);
+  --transition-duration-fast: var(--transition-duration-fast);
+
+  --shadow-xl: var(--shadow-xl);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-md: var(--shadow-md);
+  --shadow: var(--shadow);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-2xs: var(--shadow-2xs);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* 60% Clean Light Grounds */
+  --background: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --muted: oklch(0.9842 0.0034 247.86);
+
+  /* 30% Deep Petroleum Graphite & Neutral Steel */
+  --foreground: oklch(0.236 0.032 246.5);
+  --card-foreground: oklch(0.236 0.032 246.5);
+  --popover-foreground: oklch(0.236 0.032 246.5);
+  --muted-foreground: oklch(0.4455 0.0374 257.28);
+  --secondary: oklch(1 0 0);
+  --secondary-foreground: oklch(0.236 0.032 246.5);
+  --accent: oklch(0.9683 0.0069 247.9);
+  --accent-foreground: oklch(0.236 0.032 246.5);
+  --border: oklch(0.916 0.011 255.5);
+  --input: oklch(0.885 0.014 255.5);
+
+  /* 10% TAGROUP Corporate Golden-Amber Action Color with Pure White Foreground */
+  --primary: oklch(0.705 0.162 66.5);
+  --primary-hover: oklch(0.655 0.156 64.5);
+  --primary-foreground: oklch(1 0 0);
+  --ring: oklch(0.705 0.162 66.5);
+
+  /* Dark Corporate Anchor Surfaces */
+  --surface-dark: oklch(0.236 0.032 246.5);
+  --surface-dark-elevated: oklch(0.285 0.038 246.5);
+  --surface-dark-foreground: oklch(0.99 0 0);
+  --surface-dark-muted: oklch(0.855 0.014 252);
+  --surface-dark-border: oklch(0.35 0.036 246.5);
+  --surface-footer: oklch(0.946 0.006 250);
+
+  /* Energy Accent & Semantic Verification Status */
+  --accent-energy: oklch(0.553 0.195 38.4);
+  --status-verified: oklch(0.508 0.118 165.6);
+  --status-verified-bg: oklch(0.979 0.021 166.1);
+  --status-verified-border: oklch(0.905 0.068 164.2);
+
+  --destructive: oklch(0.577 0.208 25.33);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.508 0.118 165.6);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.7686 0.1647 70.08);
+  --warning-foreground: oklch(0.236 0.032 246.5);
+
+  --chart-1: var(--primary);
+  --chart-2: var(--surface-dark);
+  --chart-3: var(--accent-energy);
+  --chart-4: var(--status-verified);
+  --chart-5: var(--muted-foreground);
+
+  --radius: 0.5rem;
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.236 0.032 246.5);
+  --sidebar-primary: oklch(0.705 0.162 66.5);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.9683 0.0069 247.9);
+  --sidebar-accent-foreground: oklch(0.236 0.032 246.5);
+  --sidebar-border: oklch(0.916 0.011 255.5);
+  --sidebar-ring: oklch(0.705 0.162 66.5);
+
+  --shadow-2xs: 0 0.0625rem 0.125rem 0 oklch(0.236 0.032 246.5 / 0.04);
+  --shadow-xs: 0 0.0625rem 0.125rem 0 oklch(0.236 0.032 246.5 / 0.06);
+  --shadow-sm: 0 0.0625rem 0.1875rem 0 oklch(0.236 0.032 246.5 / 0.08), 0 0.0625rem 0.125rem -0.0625rem oklch(0.236 0.032 246.5 / 0.05);
+  --shadow: 0 0.125rem 0.375rem 0 oklch(0.236 0.032 246.5 / 0.08), 0 0.0625rem 0.125rem -0.0625rem oklch(0.236 0.032 246.5 / 0.06);
+  --shadow-md: 0 0.25rem 0.5rem -0.0625rem oklch(0.236 0.032 246.5 / 0.1), 0 0.125rem 0.25rem -0.125rem oklch(0.236 0.032 246.5 / 0.06);
+  --shadow-lg: 0 0.5rem 1rem -0.125rem oklch(0.236 0.032 246.5 / 0.12), 0 0.25rem 0.375rem -0.25rem oklch(0.236 0.032 246.5 / 0.06);
+  --shadow-xl: 0 1rem 1.5rem -0.25rem oklch(0.236 0.032 246.5 / 0.14), 0 0.5rem 0.625rem -0.375rem oklch(0.236 0.032 246.5 / 0.08);
+
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 280ms;
+  --ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --default-transition-duration: var(--transition-duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  --layout-density: comfortable;
+  --layout-density-source: design-system;
+  --layout-sidebar: calc(var(--spacing, 0.25rem) * 56);
+  --layout-inset: calc(var(--spacing, 0.25rem) * 6);
+  --layout-section-gap: calc(var(--spacing, 0.25rem) * 8);
+  --layout-column-gap: calc(var(--spacing, 0.25rem) * 4);
+  --layout-card-padding: calc(var(--spacing, 0.25rem) * 4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-titillium), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tg-scroll-fade {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 1rem,
+    black calc(100% - 1rem),
+    transparent 100%
+  );
+}
+
+.tg-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tg-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 79.9375rem) {
+  .tg-scroll-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      black 0%,
+      black calc(100% - 1.75rem),
+      transparent 100%
+    );
+  }
+}
+
+.tg-vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Wide Corporate Master Container (100rem / 1600px) with on-scale responsive gutters */
+.tg-container {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .tg-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tg-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .tg-container {
+    padding-inline: 3rem;
+  }
+}
+
+/* =========================================================================
+   TAGROUP S.A.C. Interaction Motion System (prefers-reduced-motion gated)
+   ========================================================================= */
+@keyframes tg-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tg-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(1rem) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes tg-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-1rem) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes tg-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tg-hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tg-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tg-panel-enter {
+    animation: tg-panel-enter 220ms var(--ease-out) both;
+  }
+
+  .tg-slide-next {
+    animation: tg-slide-next 260ms var(--ease-out) both;
+  }
+
+  .tg-slide-prev {
+    animation: tg-slide-prev 260ms var(--ease-out) both;
+  }
+
+  .tg-bar-grow {
+    transform-origin: left center;
+    animation: tg-bar-grow 380ms var(--ease-out) both;
+  }
+
+  .tg-hero-progress {
+    transform-origin: left center;
+    animation: tg-hero-progress 7000ms linear both;
+  }
+
+  .tg-pulse-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tg-pulse-ring 2200ms var(--ease-out) infinite;
+  }
+
+  .tg-pressable {
+    transition: transform var(--transition-duration-fast) var(--ease-out),
+      background-color var(--transition-duration-fast) ease,
+      border-color var(--transition-duration-fast) ease,
+      color var(--transition-duration-fast) ease,
+      box-shadow var(--transition-duration-fast) ease;
+  }
+
+  .tg-pressable:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Pointer-only hover elevation so touch screens never get sticky hover states */
+@media (hover: hover) and (pointer: fine) {
+  .tg-hover-lift {
+    transition: transform var(--transition-duration-base) var(--ease-out),
+      box-shadow var(--transition-duration-base) var(--ease-out),
+      border-color var(--transition-duration-fast) ease;
+  }
+
+  .tg-hover-lift:hover {
+    transform: translateY(-0.1875rem);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration-fast: 0.01ms;
+    --transition-duration-base: 0.01ms;
+    --transition-duration-slow: 0.01ms;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--transition-duration-fast) !important;
+  }
 }
